@@ -1,6 +1,6 @@
 # Render Python Web Service 部署說明
 
-本專案包含 Python FastAPI 後端，因此 Render 部署時請選擇 **Web Service**，不要選 Static Site。
+本專案包含 Python Flask 後端，因此 Render 部署時請選擇 **Web Service**，不要選 Static Site。
 
 ## 部署步驟
 
@@ -17,7 +17,7 @@ New → Web Service
 ```text
 Language：Python
 Build Command：pip install -r requirements.txt
-Start Command：uvicorn main:app --host 0.0.0.0 --port $PORT
+Start Command：gunicorn main:app --bind 0.0.0.0:$PORT
 Instance Type：Free
 ```
 
