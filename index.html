@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Physics Lab｜線上虛擬物理實驗室</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="assets/icons/atom.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#top" aria-label="Virtual Physics Lab home">
+      <span class="brandIcon">⚛</span>
+      <span>Virtual Physics Lab</span>
+    </a>
+    <nav>
+      <a href="#experiments">實驗列表</a>
+      <a href="#lab">開始模擬</a>
+      <a href="#downloads">下載結果</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="heroText">
+        <span class="badge">Interactive Physics Simulation</span>
+        <h1>線上虛擬物理實驗室</h1>
+        <p>
+          透過瀏覽器操作常見物理實驗，調整參數、觀察動態模擬、比較圖表資料，
+          並在實驗完成後下載數據與報告。平台適合用來探索高中物理與普通物理中的基本現象。
+        </p>
+        <div class="heroActions">
+          <a class="primaryButton" href="#lab">開始實驗</a>
+          <a class="secondaryButton" href="#experiments">查看所有實驗</a>
+        </div>
+      </div>
+      <div class="heroCard">
+        <strong>平台功能</strong>
+        <ul>
+          <li>多種常見物理實驗</li>
+          <li>可調式參數面板</li>
+          <li>動態動畫與即時結果</li>
+          <li>CSV、JSON 與 HTML 報告下載</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="experiments" class="sectionBlock">
+      <div class="sectionHeader">
+        <span class="badge">Experiments</span>
+        <h2>可操作的物理實驗</h2>
+        <p>選擇一個實驗後，下方模擬區會切換對應的參數、動畫、公式與圖表。</p>
+      </div>
+      <div id="experimentGrid" class="experimentGrid"></div>
+    </section>
+
+    <section id="lab" class="sectionBlock labBlock">
+      <div class="labHeader">
+        <div>
+          <span class="badge">Simulation Workspace</span>
+          <h2 id="labTitle">自由落體實驗</h2>
+          <p id="labDescription">模擬物體由高處落下時，高度、速度、加速度與能量隨時間的變化。</p>
+        </div>
+        <label class="experimentSelectLabel">
+          切換實驗
+          <select id="experimentSelect"></select>
+        </label>
+      </div>
+
+      <div class="labActions">
+        <button id="runButton" class="primaryButton">開始模擬</button>
+        <button id="replayButton" class="secondaryButton" disabled>重播動畫</button>
+        <button id="pauseButton" class="secondaryButton" disabled>暫停動畫</button>
+        <button id="resetButton" class="secondaryButton">重設參數</button>
+        <button id="csvButton" class="secondaryButton" disabled>下載 CSV</button>
+        <button id="jsonButton" class="secondaryButton" disabled>下載 JSON</button>
+        <button id="reportButton" class="secondaryButton" disabled>下載 HTML 報告</button>
+      </div>
+      <div id="notice" class="noticeBox hidden"></div>
+
+      <div class="labLayout">
+        <aside class="panel controlPanel">
+          <div class="panelHeader">
+            <h3>實驗參數</h3>
+            <p>拖曳滑桿、輸入數值或選擇模式後，再按「開始模擬」。</p>
+          </div>
+          <div id="paramsContainer" class="paramsContainer"></div>
+        </aside>
+
+        <section class="mainLabArea">
+          <div class="panel scenePanel">
+            <div class="panelHeader sceneHeaderLine">
+              <div>
+                <h3>模擬動畫區</h3>
+                <p id="sceneHint">按下開始模擬後，動畫會依照實驗資料播放。</p>
+              </div>
+              <div id="timeBadge" class="timeBadge">t = 0.00 s</div>
+            </div>
+            <div id="sceneArea" class="sceneArea"></div>
+          </div>
+
+          <div class="panel metricsPanel">
+            <div class="panelHeader">
+              <h3>即時結果</h3>
+              <p>核心計算結果會顯示在這裡。</p>
+            </div>
+            <div id="metricsGrid" class="metricsGrid emptyState">尚未開始模擬。</div>
+          </div>
+
+          <div class="panel analysisPanel">
+            <div class="panelHeader">
+              <h3>實驗分析與公式</h3>
+              <p>整理本實驗的觀察重點與常用公式。</p>
+            </div>
+            <div id="formulaGrid" class="formulaGrid"></div>
+            <div id="summaryBox" class="summaryBox hidden"></div>
+          </div>
+
+          <div class="panel chartPanel">
+            <div class="panelHeader">
+              <h3>即時圖表區</h3>
+              <p>依照不同實驗自動產生數據曲線。</p>
+            </div>
+            <div id="chartsArea" class="chartsArea emptyState">開始模擬後會顯示圖表。</div>
+          </div>
+        </section>
+
+        <aside class="panel observationPanel">
+          <div class="panelHeader">
+            <h3>觀察目標</h3>
+            <p>建議每次只改一個參數，方便比較差異。</p>
+          </div>
+          <ul id="goalsList"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="downloads" class="sectionBlock infoBlock">
+      <h2>下載實驗結果</h2>
+      <p>
+        每次模擬完成後，可以下載 CSV 數據、JSON 參數結果與 HTML 實驗報告，
+        方便後續整理作業、報告或比較不同參數下的實驗結果。
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Virtual Physics Lab · Interactive simulation platform</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
