@@ -2,7 +2,7 @@
 
 Virtual Physics Lab 是一套以瀏覽器操作的物理模擬平台，提供使用者調整參數、觀察動畫、查看圖表與下載實驗資料的功能。系統支援多種高中物理與普通物理常見主題，例如自由落體、拋體運動、單擺、一維碰撞、彈簧振子、斜面運動、圓周運動、波動、薄透鏡、折射、歐姆定律、浮力與理想氣體。
 
-本版本加入 **Python FastAPI 後端**，可滿足專題中「後端需使用 Python」的要求。後端負責網站服務、API 狀態檢查與 HTML 報告產生；前端負責即時動畫、參數互動與圖表呈現。系統不使用資料庫，使用者完成實驗後可自行下載資料與報告。
+本版本加入 **Python Flask 後端**，可滿足專題中「後端需使用 Python」的要求。後端負責網站服務、API 狀態檢查與 HTML 報告產生；前端負責即時動畫、參數互動與圖表呈現。系統不使用資料庫，使用者完成實驗後可自行下載資料與報告。
 
 ## 功能特色
 
@@ -12,14 +12,14 @@ Virtual Physics Lab 是一套以瀏覽器操作的物理模擬平台，提供使
 - 即時圖表與數據分析
 - 實驗原理與公式說明
 - CSV、JSON、HTML 報告下載
-- Python FastAPI 後端
+- Python Flask 後端
 - 不使用資料庫，不保存使用者資料
 
 ## 專案結構
 
 ```text
 virtual_physics_lab/
-├── main.py                 # Python FastAPI 後端主程式
+├── main.py                 # Python Flask 後端主程式
 ├── requirements.txt        # Python 套件清單
 ├── runtime.txt             # Render 使用的 Python 版本
 ├── Procfile                # Render 啟動指令
@@ -73,7 +73,7 @@ Render 設定如下：
 New → Web Service
 Language：Python
 Build Command：pip install -r requirements.txt
-Start Command：uvicorn main:app --host 0.0.0.0 --port $PORT
+Start Command：gunicorn main:app --bind 0.0.0.0:$PORT
 Instance Type：Free
 Environment Variables：不用填
 ```
